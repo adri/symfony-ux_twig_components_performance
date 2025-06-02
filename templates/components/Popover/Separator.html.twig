@@ -1,0 +1,7 @@
+{% props class = '' %}
+
+{% set selectSeparator = html_cva(
+    base: '-mx-4 my-2 h-px bg-muted',
+) %}
+
+<div class="{{ selectSeparator.apply({ }, class) | tailwind_merge }}" {{ attributes | raw }}></div>

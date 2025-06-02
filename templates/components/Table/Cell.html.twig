@@ -1,0 +1,5 @@
+{% props class = '' %}
+
+<td class="p-2 align-middle [&:has([role=checkbox])]:pr-0 {{ class }}" {{ attributes | raw }}>
+    {% block content %}{% endblock %}
+</td>

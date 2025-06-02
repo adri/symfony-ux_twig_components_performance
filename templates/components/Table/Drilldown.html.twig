@@ -1,0 +1,24 @@
+{% props fieldId, value = null %}
+
+<div class="flex pl-3 items-center" {{ attributes }}>
+    <div class="grow align-middle">{{ fieldId | capitalize }}</div>
+    <twig:Button variant="ghost" size="sm" class="p-2">
+        <twig:Icon:Copy/>
+    </twig:Button>
+    <twig:Button
+        variant="ghost"
+        size="sm"
+        class="p-2">
+        <twig:Icon:Columns/>
+    </twig:Button>
+    <twig:Button
+        variant="ghost"
+        size="sm"
+        class="p-2">
+        <twig:Icon:PlusCircle/>
+    </twig:Button>
+    <twig:Button
+        variant="ghost" size="sm" class="p-2">
+        <twig:Icon:DashCircle/>
+    </twig:Button>
+</div>

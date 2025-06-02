@@ -1,0 +1,16 @@
+{% props class = '', size = 'default' %}
+
+{% set avatar = html_cva(
+    base: 'relative flex shrink-0 overflow-hidden rounded-full',
+    variants: {
+        size: {
+            default: 'h-10 w-10',
+            sm: 'h-6 w-6',
+            lg: 'h-15 w-15',
+        },
+    },
+) %}
+
+<div class="{{ avatar.apply({ size }, class) | tailwind_merge }}" {{ attributes | raw }}>
+    {% block content %}{% endblock %}
+</div>

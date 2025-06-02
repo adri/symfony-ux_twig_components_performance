@@ -1,0 +1,18 @@
+{% props fieldId, value = null %}
+{% set link = '' %}
+{% set label = '' %}
+
+{% if fieldId == 'user.id' and value %}
+    {% set label = 'Open user' %}
+{% elseif fieldId == 'request.id' and value %}
+    {% set label = 'Open request' %}
+{% elseif fieldId == 'event.id' and value %}
+    {% set label = 'Open event' %}
+{% endif %}
+
+{% if  label %}
+    <twig:Button link href="#" variant="ghost" class="w-full justify-start" size="sm">
+        <span class="grow">{{ label }}</span>
+        <twig:Icon:ArrowUpRight />
+    </twig:Button>
+{% endif %}

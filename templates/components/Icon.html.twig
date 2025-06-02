@@ -1,0 +1,10 @@
+{% props class = '', name = 'plus' %}
+
+<div class="{{ class }}" {{ attributes | raw }}>
+    {% if name == 'plus' %}<twig:Icon:Plus />{% endif %}
+    {% if name == 'x' %}<twig:Icon:X />{% endif %}
+    {% if name == 'chevron-left' %}<twig:Icon:ChevronLeft />{% endif %}
+    {% if name == 'chevron-right' %}<twig:Icon:ChevronRight />{% endif %}
+    {% if name == 'chevron-down' %}<twig:Icon:ChevronDown />{% endif %}
+    {% if name == 'search' %}<twig:Icon:Search />{% endif %}
+</div>
