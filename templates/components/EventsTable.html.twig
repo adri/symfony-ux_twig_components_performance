@@ -1,0 +1,77 @@
+{% set table = computed.table %}
+{% set columns = computed.columns %}
+<div {{ attributes }}>
+    <div class="flex p-3">
+        <div class="align-middle">
+            <span class="text-sm">{{ table.total }} rows found.</span>
+        </div>
+        <div class="grow"></div>
+        <div class="flex space-x-2">
+            <twig:Button size="sm" variant="outline">Add column</twig:Button>
+            <twig:ButtonGroup>
+                <twig:Button size="sm" variant="outline" groupPosition="start">
+                    <twig:Icon name="chevron-left" />
+                </twig:Button>
+                <twig:Button size="sm" variant="outline" groupPosition="middle">Page 1 of 31</twig:Button>
+                <twig:Button size="sm" variant="outline" groupPosition="end">
+                    <twig:Icon name="chevron-right" />
+                </twig:Button>
+            </twig:ButtonGroup>
+        </div>
+    </div>
+
+    <twig:Table
+        class="border-t"
+        data-loading="addClass(opacity-50)">
+        <twig:Table:Header>
+            <twig:Table:Row class="bg-neutral-50">
+                {% for fieldId, column in columns %}
+                    <twig:Table:Head class="font-semibold">
+                        <twig:Popover>
+                            <twig:Popover:Trigger>
+                                <twig:Button size="xs" variant="ghost" class="font-semibold">
+                                    {{ column.label }}
+                                </twig:Button>
+                            </twig:Popover:Trigger>
+                            <twig:Popover:Content class="p-2 min-w-32">
+                                <twig:Button
+                                    data-action="live#emit"
+                                    variant="ghost"
+                                    size="sm">
+                                    <span class="grow">Remove column</span>
+                                    <twig:Icon:X />
+                                </twig:Button>
+                            </twig:Popover:Content>
+                        </twig:Popover>
+                    </twig:Table:Head>
+                {% endfor %}
+            </twig:Table:Row>
+        </twig:Table:Header>
+        <twig:Table:Body>
+            {% for row in table.rows %}
+                <twig:Table:Row key="event-{{ row['event.id'] }}" data-target="row" data-row-id="{{ row['event.id'] }}" class="cursor-pointer">
+                    {% for fieldId, column in columns %}
+                        <twig:Table:Cell>
+                            {% if fieldId == 'event.createdAt' %}
+                                <div class="pl-2">{{ row[fieldId] | date('H:i:s') }}</div>
+                            {% else %}
+                                <twig:Popover>
+                                    <twig:Popover:Trigger>
+                                        <twig:Button size="xs" variant="ghost">
+                                            {{ row[fieldId] }}
+                                        </twig:Button>
+                                    </twig:Popover:Trigger>
+                                    <twig:Popover:Content class="p-2 min-w-60">
+                                        <twig:Table:LinkToPage fieldId="{{ fieldId }}" value="{{ row[fieldId] }}" />
+                                        <twig:Table:DrillDown fieldId="{{ fieldId }}" value="{{ row[fieldId] }}" />
+                                    </twig:Popover:Content>
+                                </twig:Popover>
+                            {% endif %}
+                        </twig:Table:Cell>
+                    {% endfor %}
+                </twig:Table:Row>
+            {% endfor %}
+        </twig:Table:Body>
+    </twig:Table>
+</div>
+
