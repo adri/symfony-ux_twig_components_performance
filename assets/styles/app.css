@@ -1,0 +1,25 @@
+/* Colors - also add them in tailwindcss.config.js */
+:root {
+    --primary: 204 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 20%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --ring: 215 20.2% 65.1%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --input: 214.3 31.8% 91.4%;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-color: skyblue;
+}
