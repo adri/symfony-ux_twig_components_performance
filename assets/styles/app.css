@@ -16,10 +16,91 @@
     --input: 214.3 31.8% 91.4%;
 }
 
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-body {
-    background-color: skyblue;
+@layer components {
+    /**
+     * Button Component CSS
+     *
+     * Usage:
+     * <button class="button variant-outline size-sm">Add column</button>
+     */
+
+    /* Base Button styles */
+    .button {
+        @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:cursor-no-drop disabled:text-gray-600;
+
+        /* SVG Icons within buttons */
+        & svg {
+            @apply pointer-events-none size-4 shrink-0;
+        }
+
+        /* Button Variants */
+        &.variant-default {
+            @apply bg-primary text-primary-foreground hover:bg-primary/90;
+        }
+
+        &.variant-destructive {
+            @apply bg-destructive text-destructive-foreground hover:bg-destructive/90;
+        }
+
+        &.variant-outline {
+            @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground;
+        }
+
+        &.variant-secondary {
+            @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+        }
+
+        &.variant-ghost {
+            @apply hover:bg-accent hover:text-accent-foreground;
+        }
+
+        &.variant-link {
+            @apply text-primary underline-offset-4 hover:underline;
+        }
+
+        /* Button Sizes */
+        &.size-default {
+            @apply h-10 px-4 py-2;
+        }
+
+        &.size-xs {
+            @apply h-6 rounded-md px-2;
+        }
+
+        &.size-sm {
+            @apply h-9 rounded-md px-3;
+        }
+
+        &.size-lg {
+            @apply h-11 rounded-md px-8;
+        }
+
+        &.size-icon {
+            @apply h-10 w-10;
+        }
+
+        /* Button Group Positions */
+        &.group-start {
+            @apply rounded-r-none border-r-0;
+        }
+
+        &.group-middle {
+            @apply rounded-none border-r-0;
+        }
+
+        &.group-end {
+            @apply rounded-r-md rounded-l-none;
+
+            /* Compound Variants */
+            &.variant-secondary {
+                @apply border-l border-input;
+            }
+        }
+    }
+
 }

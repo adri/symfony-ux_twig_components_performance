@@ -3,6 +3,7 @@ module.exports = {
     content: [
         "./assets/**/*.js",
         "./templates/**/*.html.twig",
+        "./assets/styles/components/**/*.css",
     ],
     theme: {
         extend: {
@@ -20,6 +21,8 @@ module.exports = {
                 "muted-foreground": "hsl(var(--muted-foreground))",
                 popover: "hsl(var(--popover))",
                 "popover-foreground": "hsl(var(--popover-foreground))",
+                background: "#ffffff", // Adding background color
+                input: "hsl(var(--input))", // Adding input color
             },
         },
     },

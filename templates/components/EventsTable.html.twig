@@ -7,16 +7,16 @@
         </div>
         <div class="grow"></div>
         <div class="flex space-x-2">
-            <twig:Button size="sm" variant="outline">Add column</twig:Button>
-            <twig:ButtonGroup>
-                <twig:Button size="sm" variant="outline" groupPosition="start">
-                    <twig:Icon name="chevron-left" />
-                </twig:Button>
-                <twig:Button size="sm" variant="outline" groupPosition="middle">Page 1 of 31</twig:Button>
-                <twig:Button size="sm" variant="outline" groupPosition="end">
-                    <twig:Icon name="chevron-right" />
-                </twig:Button>
-            </twig:ButtonGroup>
+            <button class="button variant-outline size-sm">Add column</button>
+            <div class="inline-flex">
+                <button class="button variant-outline size-sm group-start">
+                    {{ ux_icon('bi:chevron-left') }}
+                </button>
+                <button class="button variant-outline size-sm group-middle">Page 1 of 31</button>
+                <button class="button variant-outline size-sm group-end">
+                    {{ ux_icon('bi:chevron-right') }}
+                </button>
+            </div>
         </div>
     </div>
 
@@ -29,18 +29,17 @@
                     <twig:Table:Head class="font-semibold">
                         <twig:Popover>
                             <twig:Popover:Trigger>
-                                <twig:Button size="xs" variant="ghost" class="font-semibold">
+                                <button class="button variant-ghost size-xs font-semibold">
                                     {{ column.label }}
-                                </twig:Button>
+                                </button>
                             </twig:Popover:Trigger>
                             <twig:Popover:Content class="p-2 min-w-32">
-                                <twig:Button
-                                    data-action="live#emit"
-                                    variant="ghost"
-                                    size="sm">
+                                <button
+                                    class="button variant-ghost size-sm"
+                                    data-action="live#emit">
                                     <span class="grow">Remove column</span>
-                                    <twig:Icon:X />
-                                </twig:Button>
+                                    {{ ux_icon('bi:x') }}
+                                </button>
                             </twig:Popover:Content>
                         </twig:Popover>
                     </twig:Table:Head>
@@ -57,9 +56,9 @@
                             {% else %}
                                 <twig:Popover>
                                     <twig:Popover:Trigger>
-                                        <twig:Button size="xs" variant="ghost">
+                                        <button class="button variant-ghost size-xs">
                                             {{ row[fieldId] }}
-                                        </twig:Button>
+                                        </button>
                                     </twig:Popover:Trigger>
                                     <twig:Popover:Content class="p-2 min-w-60">
                                         <twig:Table:LinkToPage fieldId="{{ fieldId }}" value="{{ row[fieldId] }}" />

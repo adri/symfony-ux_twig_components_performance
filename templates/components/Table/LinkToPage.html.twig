@@ -10,9 +10,9 @@
     {% set label = 'Open event' %}
 {% endif %}
 
-{% if  label %}
-    <twig:Button link href="#" variant="ghost" class="w-full justify-start" size="sm">
+{% if label %}
+    <a href="#" class="button variant-ghost size-sm w-full justify-start">
         <span class="grow">{{ label }}</span>
-        <twig:Icon:ArrowUpRight />
-    </twig:Button>
+        {{ ux_icon('bi:arrow-up-right') }}
+    </a>
 {% endif %}
